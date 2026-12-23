@@ -1,0 +1,330 @@
+{
+  "generated_at_utc": "2026-12-23T01:55:34Z",
+  "host": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "7.0.0-1019-nvidia",
+    "arch": "aarch64",
+    "gpu": "NVIDIA GB10",
+    "driver": "580.178.04",
+    "nvcc": "13.0.88",
+    "cuda_home": "/usr/local/cuda-13.0",
+    "ram_total_mib": 124608,
+    "rustc_build_toolchain": "rustc 1.89.0 (29483883e 2025-08-04)"
+  },
+  "runtime": {
+    "muse": {
+      "pr": "REXL3/REXL3#238",
+      "branch": "engine/muse-glimmer-1-5",
+      "commit": "2395bf032ade3e61f669b7af009532cd0e3b5c2f",
+      "sha256": "78c786478783643f17b8b5ca5146d4f847966131cbf57955852c2535691640ff",
+      "version": {
+        "version": "0.1.5",
+        "commit": "2395bf032ade3e61f669b7af009532cd0e3b5c2f",
+        "system_fingerprint": "fp_2395bf032ade_b0b7db45_cb1311",
+        "nvcc": "13.0.88",
+        "cuda_arch": "sm_121",
+        "kernel_hash": "b0b7db45bad21c54",
+        "cudart": "13.0",
+        "cuda_driver": "13.0",
+        "cublas": "13.1.1"
+      },
+      "build_release_s": 134,
+      "boot_ready_s": 7.499
+    },
+    "lfm3": {
+      "pr": "REXL3/REXL3#250",
+      "branch": "engine/lfm3-family",
+      "commit": "b212188476e69c6c75d4996a48e2bdea8dd23d9b",
+      "sha256": "3aac775f6a83eaf0d0bd0d87c896f2f0096d4511a3382d97445ebefe9275d972",
+      "version": {
+        "version": "0.1.5",
+        "commit": "b212188476e69c6c75d4996a48e2bdea8dd23d9b",
+        "system_fingerprint": "fp_b212188476e6_a5c2f927_cb1311",
+        "nvcc": "13.0.88",
+        "cuda_arch": "sm_121",
+        "kernel_hash": "a5c2f92758db8dc1",
+        "cudart": "13.0",
+        "cuda_driver": "13.0",
+        "cublas": "13.1.1"
+      },
+      "build_release_s": 127,
+      "boot_ready_s": 3.604
+    }
+  },
+  "memory_mib": {
+    "idle_mem_available": 121380,
+    "idle_mem_available_before_up": 120910,
+    "after_lfm3_only": 94659,
+    "after_both_up_log": 41170,
+    "after_both_bin_status": 41145,
+    "worst_case_during_concurrency": 40584,
+    "guard_floor": 6144,
+    "gpu_compute_apps_used_mib": {
+      "lfm3": 24496,
+      "muse": 53282
+    },
+    "mem_available_after_down": 121386
+  },
+  "tools_conformance": {
+    "summary": {
+      "muse": [7, 7],
+      "lfm3": [7, 7]
+    }
+  },
+  "batch_decode": {
+    "lfm3_c1": {
+      "label": "lfm3",
+      "model": "LFM3-1.7B-SAGE-REXL3-8.00bpw",
+      "n": 1,
+      "per_req_tps_median": 316.13,
+      "aggregate_tps": 316.1,
+      "tokens": 256,
+      "wall_s": 0.8,
+      "metrics": {
+        "prefill_tokens": 26,
+        "prefill_slices": 1,
+        "prefill_slice_tps": 2449.2,
+        "decode_tokens": 256,
+        "decode_metrics_tps": 316.5
+      }
+    },
+    "lfm3_c4": {
+      "label": "lfm3",
+      "model": "LFM3-1.7B-SAGE-REXL3-8.00bpw",
+      "n": 4,
+      "per_req_tps_median": 74.09,
+      "aggregate_tps": 278.5,
+      "tokens": 1024,
+      "wall_s": 3.7,
+      "metrics": {
+        "prefill_tokens": 105,
+        "prefill_slices": 4,
+        "prefill_slice_tps": 974.8,
+        "decode_tokens": 1024,
+        "decode_metrics_tps": 281.2
+      }
+    },
+    "muse_c1": {
+      "label": "muse",
+      "model": "Muse-Glimmer-1.5-30B-SAGE-REXL3-4.38bpw",
+      "n": 1,
+      "per_req_tps_median": 28.94,
+      "aggregate_tps": 28.9,
+      "tokens": 256,
+      "wall_s": 9.1,
+      "metrics": {
+        "prefill_tokens": 159,
+        "prefill_slices": 1,
+        "prefill_slice_tps": 544.8,
+        "decode_tokens": 256,
+        "decode_metrics_tps": 28.9
+      }
+    }
+  },
+  "conc_sweep": {
+    "with_muse": true,
+    "rows": [
+      {
+        "n": 1,
+        "ok": 1,
+        "prompt_tokens_median": 6081,
+        "per_req_decode_tps_median": 140.4,
+        "aggregate_out_tps": 105.0,
+        "lat_p50_s": 2.9,
+        "ttft_p50_s": 0.72,
+        "ttft_max_s": 0.72,
+        "muse_main_tps_median": 29.2,
+        "memavail_min_mib": 40584,
+        "wall_s": 2.9
+      },
+      {
+        "n": 2,
+        "ok": 2,
+        "prompt_tokens_median": 6086.5,
+        "per_req_decode_tps_median": 63.42,
+        "aggregate_out_tps": 101.4,
+        "lat_p50_s": 5.8,
+        "ttft_p50_s": 1.01,
+        "ttft_max_s": 1.37,
+        "muse_main_tps_median": 26.1,
+        "memavail_min_mib": 40592,
+        "wall_s": 5.9
+      },
+      {
+        "n": 4,
+        "ok": 4,
+        "prompt_tokens_median": 6083.5,
+        "per_req_decode_tps_median": 27.62,
+        "aggregate_out_tps": 86.9,
+        "lat_p50_s": 13.3,
+        "ttft_p50_s": 2.38,
+        "ttft_max_s": 2.88,
+        "muse_main_tps_median": 20.7,
+        "memavail_min_mib": 40589,
+        "wall_s": 13.8
+      }
+    ]
+  },
+  "longctx_side": [
+    {
+      "tag": "A_muse_64k_cold_lfm3_loaded",
+      "who": "muse",
+      "model": "Muse-Glimmer-1.5-30B-SAGE-REXL3-4.38bpw",
+      "prompt_tokens": 59659,
+      "cached": 0,
+      "prefill_slices": 13,
+      "prefill_tps": 1751.1,
+      "ttft_s": 34.1,
+      "decode_tps": 37.9,
+      "decode_metrics_tps": 37.9,
+      "needles_present": 1,
+      "needles_found": 1
+    },
+    {
+      "tag": "B_lfm3_32k_cold_muse_loaded",
+      "who": "lfm3",
+      "model": "LFM3-1.7B-SAGE-REXL3-8.00bpw",
+      "prompt_tokens": 31670,
+      "cached": 0,
+      "prefill_slices": 8,
+      "prefill_tps": 18727.0,
+      "ttft_s": 1.7,
+      "decode_tps": null,
+      "decode_metrics_tps": 229.5,
+      "needles_present": 1,
+      "needles_found": 1
+    },
+    {
+      "tag": "C_both_32k_concurrent",
+      "who": "lfm3",
+      "model": "LFM3-1.7B-SAGE-REXL3-8.00bpw",
+      "prompt_tokens": 31673,
+      "cached": 0,
+      "prefill_slices": 8,
+      "prefill_tps": 8105.0,
+      "ttft_s": 3.9,
+      "decode_tps": 94.9,
+      "decode_metrics_tps": 98.3,
+      "needles_present": 1,
+      "needles_found": 1
+    },
+    {
+      "tag": "C_both_32k_concurrent",
+      "who": "muse",
+      "model": "Muse-Glimmer-1.5-30B-SAGE-REXL3-4.38bpw",
+      "prompt_tokens": 29888,
+      "cached": 0,
+      "prefill_slices": 7,
+      "prefill_tps": 1699.4,
+      "ttft_s": 17.6,
+      "decode_tps": 60.1,
+      "decode_metrics_tps": 60.0,
+      "needles_present": 1,
+      "needles_found": 1
+    }
+  ],
+  "hermes_fanout": {
+    "hermes_version": "Hermes Agent v0.22.0 (d97007c)",
+    "plain": {
+      "n": 4,
+      "rc": 0,
+      "wall_s": 21.3,
+      "correct": 4,
+      "child_correct": 4,
+      "schema_retries": 0,
+      "parent_did_the_work": false,
+      "children_ok": 4,
+      "children_failed": 0,
+      "child_s_max": 8.48,
+      "child_s_median": 6.33,
+      "muse_requests": 2,
+      "lfm3_requests": 37
+    },
+    "forced_schema": {
+      "n": 4,
+      "rc": 0,
+      "wall_s": 32.0,
+      "correct": 4,
+      "child_correct": 4,
+      "schema_retries": 2,
+      "parent_did_the_work": false,
+      "children_ok": 4,
+      "children_failed": 0,
+      "child_s_max": 14.33,
+      "child_s_median": 13.83,
+      "muse_requests": 2,
+      "lfm3_requests": 49
+    }
+  },
+  "hermes_routing_check": {
+    "cross_routed": 0,
+    "parent_sessions": 4,
+    "child_sessions": 16,
+    "parent_models": ["Muse-Glimmer-1.5-30B-SAGE-REXL3-4.38bpw"],
+    "child_models": ["LFM3-1.7B-SAGE-REXL3-8.00bpw"]
+  },
+  "single_stream_coding_episode": {
+    "run_id": "20261222T223340Z",
+    "config": {
+      "muse_slots": 1,
+      "lfm3_slots": 1,
+      "max_model_len": 65536,
+      "muse_kv_dtype": "q4",
+      "lfm3_kv_dtype": "bf16",
+      "lfm3_fp8_prefill": 1,
+      "lfm3_prefix_cache": "off"
+    },
+    "memory_gib": {
+      "total": 121,
+      "used": 32,
+      "available": 89
+    },
+    "trace_4k": {
+      "prompt_tokens": 4096,
+      "cached_tokens": 0,
+      "completion_tokens": 10,
+      "ttft_s": 0.169,
+      "wall_s": 0.196,
+      "prefill_engine_tps": 24421.9,
+      "prefill_client_tps": 24183.5,
+      "decode_tps": 342.5
+    },
+    "patch_code": {
+      "prompt_tokens": 591,
+      "cached_tokens": 0,
+      "completion_tokens": 713,
+      "ttft_s": 0.048,
+      "wall_s": 0.719,
+      "prefill_engine_tps": 12771.6,
+      "decode_tps": 1062.1,
+      "spec_drafted": 1431,
+      "spec_accepted": 655,
+      "spec_rounds": 57
+    },
+    "lead_coding_decode_metrics_tps": 57.3,
+    "tests_before": [12, 18],
+    "tests_after": [18, 18],
+    "time_verified_s": 22.3,
+    "elapsed_including_review_s": 26.8
+  },
+  "suite": {
+    "command": "bash tests/run_all.sh",
+    "exit_code": 0,
+    "result": "ALL PASSED"
+  },
+  "readme_strings": [
+    "39.6 GiB",
+    "89 GiB",
+    "24,421.9 tok/s",
+    "1,062.1 tok/s",
+    "316.1 tok/s",
+    "278.5 tok/s",
+    "18,727.0 tok/s",
+    "1,751.1 tok/s",
+    "8,105.0 tok/s",
+    "8/8 subagents",
+    "18/18",
+    "2395bf032ade",
+    "b212188476e6"
+  ]
+}

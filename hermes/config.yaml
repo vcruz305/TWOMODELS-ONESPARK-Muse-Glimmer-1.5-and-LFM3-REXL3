@@ -1,0 +1,46 @@
+# Hermes Agent: Muse Glimmer 1.5 30B is the main agent, LFM3-1.7B (or LFM3-VL-2B) runs every
+# delegate_task subagent. Both are local rexl3-serve servers started by bin/up.sh. Copy into a Hermes
+# profile with hermes/install.sh. Keys/settings follow the Hermes docs: Configuration > Delegation,
+# Providers > Named Custom Providers.
+model:
+  provider: muse-spark
+  default: Muse-Glimmer-1.5-30B-SAGE-REXL3-4.38bpw
+  context_length: 262144
+
+providers:
+  muse-spark:
+    api: http://127.0.0.1:8899/v1
+    transport: chat_completions
+    default_model: Muse-Glimmer-1.5-30B-SAGE-REXL3-4.38bpw
+    models:
+      Muse-Glimmer-1.5-30B-SAGE-REXL3-4.38bpw:
+        context_length: 262144
+  lfm3-spark:
+    api: http://127.0.0.1:8898/v1
+    transport: chat_completions
+    default_model: LFM3-1.7B-SAGE-REXL3-8.00bpw
+    models:
+      LFM3-1.7B-SAGE-REXL3-8.00bpw:
+        context_length: 128000
+        supports_vision: false       # hermes/install.sh flips this to true for LFM3_VARIANT=vl-2b
+
+agent:
+  image_input_mode: text             # hermes/install.sh sets native for LFM3_VARIANT=vl-2b
+
+auxiliary:
+  # Session titles are off: rexl3-serve's thinking defaults and small title calls do not mix well, and
+  # a title turn would otherwise occupy one of the lead's slots for no benefit.
+  title_generation:
+    enabled: false
+
+delegation:
+  provider: lfm3-spark               # every subagent goes to LFM3
+  model: LFM3-1.7B-SAGE-REXL3-8.00bpw
+  reasoning_effort: none             # LFM3's chat template accepts thinking off
+  max_concurrent_children: 4         # = LFM3_SLOTS. A delegate_task call with more tasks is rejected
+                                     # with a tool error; the main agent then splits the work into batches.
+  oneshot_max_children: 0            # default 2 caps one-shot runs; 0 = unlimited
+  max_iterations: 60
+  compression_threshold_tokens: 65536  # keep subagent prompts short so batched prefill stays fast
+  child_timeout_seconds: 3600
+  worktree_isolation: true           # in a git repo, each child works in its own worktree (no shared files)
